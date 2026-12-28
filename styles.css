@@ -717,6 +717,61 @@ th {
   color: var(--accent-light);
 }
 
+.inline-error {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--accent-light);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.inline-error.hidden {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .table-wrap {
+    border: none;
+    background: transparent;
+    overflow-x: visible;
+  }
+
+  .table-wrap table,
+  .table-wrap thead,
+  .table-wrap tbody,
+  .table-wrap tr,
+  .table-wrap td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .table-wrap thead {
+    display: none;
+  }
+
+  .table-wrap tr {
+    margin-bottom: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .table-wrap td {
+    padding: 4px 0;
+    border-bottom: none;
+    word-break: break-word;
+  }
+
+  .badge {
+    white-space: normal;
+  }
+}
+
 /* Safety & Architecture
    -------------------------------------------------------------------------- */
 .safety-grid {

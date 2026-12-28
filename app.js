@@ -31,21 +31,36 @@
     "SENSEX",
   ];
 
+  const VALID_BARE_TICKER = /^[A-Z0-9&-]+$/;
+  const VALID_SUFFIXED_TICKER = /^[A-Z0-9&_-]+\.(NS|BO)$/;
+  const VALID_INDEX_CARET = /^\^[A-Z0-9_-]+$/;
+
   function formatINR(amount, decimals = 2) {
+    if (!Number.isFinite(amount)) return "—";
+    const safe = Math.abs(amount) < 1e-12 ? 0 : amount;
     return new Intl.NumberFormat("en-IN", {
       style: "currency",
       currency: "INR",
       minimumFractionDigits: decimals,
       maximumFractionDigits: decimals,
-    }).format(amount);
+    }).format(safe);
   }
 
-  function normalizeIndianSymbol(raw, exchange) {
+  function validateIndianSymbol(raw, exchange) {
     const s = raw.trim().toUpperCase();
-    if (!s) return "—";
-    if (INDEX_ALIASES[s]) return INDEX_ALIASES[s];
-    if (s.startsWith("^") || s.endsWith(".NS") || s.endsWith(".BO")) return s;
-    return `${s}${exchange === "BSE" ? ".BO" : ".NS"}`;
+    if (!s) return { valid: false, normalized: "—", error: "Enter an NSE/BSE ticker or index alias." };
+    if (INDEX_ALIASES[s]) return { valid: true, normalized: INDEX_ALIASES[s], error: null };
+    if (VALID_INDEX_CARET.test(s) || VALID_SUFFIXED_TICKER.test(s)) {
+      return { valid: true, normalized: s, error: null };
+    }
+    if (!VALID_BARE_TICKER.test(s)) {
+      return {
+        valid: false,
+        normalized: "—",
+        error: "Invalid symbol. Use letters, numbers, &, or - (e.g. RELIANCE, M&M, NIFTY 50).",
+      };
+    }
+    return { valid: true, normalized: `${s}${exchange === "BSE" ? ".BO" : ".NS"}`, error: null };
   }
 
   /* Mobile Nav Toggle */
@@ -126,16 +141,50 @@
 
   /* NFO F&O Charges & Margin Calculator */
   const calcIds = ["calc-underlying", "calc-instrument", "calc-side", "calc-lots", "calc-price", "calc-spot"];
+  const calcResultIds = ["res-brokerage", "res-stt", "res-txn", "res-stamp", "res-sebi", "res-gst", "res-total", "res-margin"];
+  function setCalcResultsBlank() {
+    calcResultIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = "—";
+    });
+  }
   function updateCalculator() {
     const underlying = document.getElementById("calc-underlying").value;
     const instrument = document.getElementById("calc-instrument").value;
     const side = document.getElementById("calc-side").value;
-    const lots = Math.max(Number(document.getElementById("calc-lots").value) || 0, 0);
-    const price = Math.max(Number(document.getElementById("calc-price").value) || 0, 0);
-    const spot = Math.max(Number(document.getElementById("calc-spot").value) || 0, 0);
-    const qty = lots * (LOT_SIZES[underlying] || 75);
+    const lotsRaw = document.getElementById("calc-lots").value;
+    const priceRaw = document.getElementById("calc-price").value;
+    const spotRaw = document.getElementById("calc-spot").value;
+    const lots = lotsRaw === "" ? NaN : Number(lotsRaw);
+    const price = priceRaw === "" ? NaN : Number(priceRaw);
+    const spot = spotRaw === "" ? NaN : Number(spotRaw);
+    const qty = Number.isFinite(lots) && lots > 0 ? lots * (LOT_SIZES[underlying] || 75) : 0;
+    const errEl = document.getElementById("calc-error");
 
     document.getElementById("calc-qty-label").textContent = `Lots (${qty.toLocaleString("en-IN")} qty)`;
+
+    let errMsg = "";
+    if (!Number.isFinite(lots) || lots < 1 || !Number.isInteger(lots)) {
+      errMsg = "Lots must be a whole number of at least 1.";
+    } else if (!Number.isFinite(price) || price <= 0) {
+      errMsg = "Order price must be greater than ₹0.";
+    } else if (!Number.isFinite(spot) || spot <= 0) {
+      errMsg = "Spot price must be greater than ₹0.";
+    }
+
+    if (errMsg) {
+      if (errEl) {
+        errEl.textContent = errMsg;
+        errEl.classList.remove("hidden");
+      }
+      setCalcResultsBlank();
+      return;
+    }
+    if (errEl) {
+      errEl.textContent = "";
+      errEl.classList.add("hidden");
+    }
+
     const turnover = price * qty;
     const isFut = instrument === "FUT";
     const brokerage = turnover > 0 ? 20 : 0;
@@ -169,11 +218,22 @@
   const symInput = document.getElementById("sym-input");
   const symExchange = document.getElementById("sym-exchange");
   const symOutput = document.getElementById("sym-output");
+  const symError = document.getElementById("sym-error");
   const symChips = document.getElementById("sym-chips");
 
   function renderSymbol() {
     if (!symInput || !symExchange || !symOutput) return;
-    symOutput.textContent = normalizeIndianSymbol(symInput.value, symExchange.value);
+    const result = validateIndianSymbol(symInput.value, symExchange.value);
+    symOutput.textContent = result.normalized;
+    if (symError) {
+      if (!result.valid && result.error) {
+        symError.textContent = result.error;
+        symError.classList.remove("hidden");
+      } else {
+        symError.textContent = "";
+        symError.classList.add("hidden");
+      }
+    }
   }
   if (symInput && symExchange) {
     symInput.addEventListener("input", renderSymbol);

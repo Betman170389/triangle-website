@@ -59,8 +59,8 @@
           <span id="ist-dot" class="status-dot"></span>
           <span id="ist-clock">--:--:-- IST</span>
         </div>
-        <a href="https://github.com/Betman170389" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">
-          GitHub
+        <a href="https://github.com/Betman170389" class="btn btn-secondary btn-sm" target="_blank" rel="noopener" title="Triangle repository is currently in Private Alpha">
+          Private Alpha
         </a>
         <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
           &#9776;
@@ -362,9 +362,10 @@
               </label>
               <label class="field">
                 Spot Price (₹)
-                <input id="calc-spot" type="number" min="0" step="50" value="25000" />
+                <input id="calc-spot" type="number" min="1" step="50" value="25000" />
               </label>
             </div>
+            <p id="calc-error" class="inline-error hidden" role="alert"></p>
 
             <div class="results-grid">
               <div class="result-cell"><div class="result-label">Brokerage</div><div id="res-brokerage" class="result-val">₹20.00</div></div>
@@ -395,6 +396,7 @@
               <span>Resolved Symbol</span>
               <strong id="sym-output">RELIANCE.NS</strong>
             </div>
+            <p id="sym-error" class="inline-error hidden" role="alert"></p>
 
             <div class="chip-list" id="sym-chips"></div>
           </div>
@@ -511,7 +513,7 @@
           </p>
           <div class="hero-cta">
             <a href="https://github.com/Betman170389" class="btn btn-primary" target="_blank" rel="noopener">
-              Follow on GitHub
+              Private Alpha — Public Launch Coming Soon
             </a>
             <a href="#top" class="btn btn-secondary">Back to Top</a>
           </div>
@@ -531,7 +533,7 @@
       <div class="footer-links">
         <a href="#features">Features</a>
         <a href="#use-cases">Use Cases</a>
-        <a href="https://github.com/Betman170389" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Betman170389" target="_blank" rel="noopener">Private Alpha (GitHub)</a>
       </div>
     </div>
   </footer>
