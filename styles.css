@@ -508,6 +508,7 @@ pre,
 }
 
 .panel {
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -532,6 +533,7 @@ pre,
 }
 
 .field {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -542,6 +544,7 @@ pre,
 .field input,
 .field select {
   width: 100%;
+  min-width: 0;
   padding: 10px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
@@ -565,6 +568,7 @@ pre,
 }
 
 .result-cell {
+  min-width: 0;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -581,6 +585,7 @@ pre,
   font-family: var(--font-mono);
   font-size: 0.96rem;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .result-cell.highlight {
@@ -699,6 +704,7 @@ th {
   border-radius: 999px;
   font-size: 0.76rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .badge-green {
@@ -812,6 +818,14 @@ th {
 }
 
 @media (max-width: 760px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+
   .nav-links,
   .ist-pill {
     display: none;
@@ -843,6 +857,11 @@ th {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .metric-value {
+    font-size: 0.96rem;
+    white-space: nowrap;
+  }
+
   .feature-grid,
   .use-case-grid,
   .safety-grid {
@@ -859,5 +878,15 @@ th {
 
   .section {
     padding: 60px 0;
+  }
+}
+
+@media (max-width: 440px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .resolver-row {
+    flex-direction: column;
   }
 }
