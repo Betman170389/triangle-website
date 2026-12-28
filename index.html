@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triangle — AI-Native Trading &amp; Quant Research for Indian Markets</title>
+  <meta
+    name="description"
+    content="Triangle is an AI-native trading, backtesting, and quantitative research platform built exclusively for Indian traders across NSE, BSE, and NFO with IST session timing, INR cost modeling, options analytics, and paper-first safety rails."
+  />
+  <meta property="og:title" content="Triangle — AI Trading for Indian Markets (NSE, BSE &amp; NFO)" />
+  <meta
+    property="og:description"
+    content="Describe a strategy in plain English. Triangle researches, backtests, calculates statutory INR charges, analyzes NFO options chains, and manages paper-first execution."
+  />
+  <meta property="og:image" content="assets/triangle-banner.jpg" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Triangle Home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="nav-grad" x1="0" y1="32" x2="32" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#0F172A" />
+              <stop offset="1" stop-color="#1E3A8A" />
+            </linearGradient>
+            <linearGradient id="nav-accent" x1="16" y1="6" x2="16" y2="25" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#F97316" />
+              <stop offset="1" stop-color="#FBBF24" />
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="7.5" fill="url(#nav-grad)" />
+          <path d="M16 6.5L25.5 24H6.5L16 6.5Z" stroke="url(#nav-accent)" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M16 12.5L20.5 21H11.5L16 12.5Z" fill="#FFFFFF" fill-opacity="0.92" />
+        </svg>
+        <span>Triangle</span>
+      </a>
+
+      <nav id="main-nav" class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#use-cases">Use Cases</a>
+        <a href="#workbench">Calculator</a>
+        <a href="#brokers">Brokers</a>
+        <a href="#safety">Safety</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="ist-pill" title="Current Indian Standard Time market session">
+          <span id="ist-dot" class="status-dot"></span>
+          <span id="ist-clock">--:--:-- IST</span>
+        </div>
+        <a href="https://github.com/Betman170389" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">
+          GitHub
+        </a>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1>AI-Native Trading Built Exclusively for Indian Markets</h1>
+        <p class="hero-lead">
+          Research strategies in plain English, backtest with real NSE &amp; BSE rules,
+          budget exact NFO statutory charges in <strong>₹</strong>, and validate trades safely
+          in paper mode before touching a live broker.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#workbench" class="btn btn-primary">Try F&amp;O Calculator</a>
+          <a href="#use-cases" class="btn btn-secondary">Explore Use Cases</a>
+        </div>
+
+        <div class="hero-metrics" aria-label="Platform highlights">
+          <div class="metric-item">
+            <div class="metric-value">NSE · BSE · NFO</div>
+            <div class="metric-label">Exclusively India-Focused</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">09:15–15:30</div>
+            <div class="metric-label">IST Session &amp; Holiday Aware</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">₹1,23,456</div>
+            <div class="metric-label">Native en-IN Cost Modeling</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">4 Brokers</div>
+            <div class="metric-label">Paper Default + Live Adapters</div>
+          </div>
+        </div>
+
+        <figure class="product-frame">
+          <img
+            src="assets/india-desk-live.png"
+            alt="Triangle India Desk running live against FastAPI showing IST clock, monthly expiry, TCS symbol resolver, and NFO charges calculator"
+            loading="eager"
+          />
+        </figure>
+        <p class="frame-caption">
+          Triangle India Desk (<code>/india</code>) running live against FastAPI — showing real-time IST status,
+          holiday-adjusted monthly expiry, NSE/BSE symbol normalization, and itemized NFO charges &amp; margin.
+        </p>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Product Features</div>
+          <h2>Engineered around how Indian markets actually work</h2>
+          <p>
+            Generic global trading tools ignore T+1 delivery, STT, circuit limits, and Thursday/holiday
+            expiry shifts. Triangle models Indian market structure from the core up.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-index">01 / EQUITIES</div>
+            <h3>NSE &amp; BSE Backtest Engine</h3>
+            <p>
+              Models T+1 delivery settlement, configurable circuit bands (2%, 5%, 10%, 20%),
+              and default no-overnight retail short delivery with full statutory cost deduction.
+            </p>
+            <span class="feature-tag">india_equity.py</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-index">02 / DERIVATIVES</div>
+            <h3>NFO F&amp;O Cost &amp; Margin Model</h3>
+            <p>
+              Calculates Brokerage, STT, NSE transaction charges, SEBI turnover fee, Stamp Duty,
+              and 18% GST separately for Futures and Options, plus SPAN + Exposure margin estimates.
+            </p>
+            <span class="feature-tag">india_fno.py</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-index">03 / OPTIONS LAB</div>
+            <h3>Options Chain Analytics</h3>
+            <p>
+              Pure-Python analyzer computing Put-Call Ratio (OI &amp; Volume), Max Pain strike,
+              ATM straddle price, implied move %, Call/Put OI walls, and IST trading days to expiry.
+            </p>
+            <span class="feature-tag">india_options_analytics.py</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-index">04 / CALENDAR</div>
+            <h3>IST Session &amp; Holiday Awareness</h3>
+            <p>
+              Built-in NSE/BSE trading holidays (2025–2026), pre-open session window (09:00–09:15 IST),
+              next trading day resolution, and automatic backward shift for holiday expiries.
+            </p>
+            <span class="feature-tag">india_calendar.py</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-index">05 / AI WORKSPACE</div>
+            <h3>India-Exclusive Agent Prompts</h3>
+            <p>
+              ReAct multi-agent workflows grounded in Indian exchanges, <code>^NSEI</code> benchmarks,
+              INR formatting, and clear research-only compliance reminders.
+            </p>
+            <span class="feature-tag">triangle_prompts.py</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-index">06 / API &amp; UI</div>
+            <h3>Live FastAPI + React Desk</h3>
+            <p>
+              Dedicated <code>/india</code> workspace powered by typed <code>/api/triangle/*</code>
+              REST endpoints with graceful offline fallback when the backend isn't running.
+            </p>
+            <span class="feature-tag">triangle_routes.py · IndiaDesk.tsx</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section id="use-cases" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Use Cases</div>
+          <h2>Six workflows built for active Indian traders &amp; quants</h2>
+          <p>Filter by market segment and copy any prompt directly into Triangle.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter use cases">
+          <button class="filter-btn active" data-filter="all" type="button">All Workflows</button>
+          <button class="filter-btn" data-filter="equities" type="button">Cash Equities</button>
+          <button class="filter-btn" data-filter="fno" type="button">F&amp;O &amp; Options</button>
+          <button class="filter-btn" data-filter="execution" type="button">Execution &amp; Risk</button>
+        </div>
+
+        <div class="use-case-grid">
+          <article class="use-case-card" data-category="equities">
+            <div class="use-case-top">
+              <span class="use-case-cat">Cash Equities</span>
+              <button class="copy-btn" type="button" data-copy="Backtest a 20/50 EMA crossover on RELIANCE.NS, TCS.NS, and HDFCBANK.NS over 2 years with INR statutory charges vs ^NSEI.">Copy prompt</button>
+            </div>
+            <h3>NIFTY 50 Momentum Backtesting</h3>
+            <div class="use-case-prompt">
+              "Backtest a 20/50 EMA crossover on RELIANCE.NS, TCS.NS, and HDFCBANK.NS over 2 years with INR statutory charges vs ^NSEI."
+            </div>
+            <ul class="use-case-points">
+              <li>Applies T+1 delivery settlement &amp; circuit band restrictions automatically.</li>
+              <li>Reports true post-cost returns after STT, Stamp Duty, SEBI fee, and GST.</li>
+              <li>Benchmarks performance directly against NIFTY 50 (<code>^NSEI</code>).</li>
+            </ul>
+          </article>
+
+          <article class="use-case-card" data-category="fno">
+            <div class="use-case-top">
+              <span class="use-case-cat">F&amp;O &amp; Options</span>
+              <button class="copy-btn" type="button" data-copy="Analyze the BANKNIFTY options chain: PCR, Max Pain, ATM straddle implied move, and Call/Put OI support & resistance.">Copy prompt</button>
+            </div>
+            <h3>Expiry Structure &amp; Options Chain Analysis</h3>
+            <div class="use-case-prompt">
+              "Analyze the BANKNIFTY options chain: PCR, Max Pain, ATM straddle implied move, and Call/Put OI support &amp; resistance."
+            </div>
+            <ul class="use-case-points">
+              <li>Identifies immediate support (highest Put OI) and resistance (highest Call OI).</li>
+              <li>Calculates ATM straddle cost and implied percentage range into expiry.</li>
+              <li>Counts exact NSE trading days remaining, skipping weekends &amp; holidays.</li>
+            </ul>
+          </article>
+
+          <article class="use-case-card" data-category="fno">
+            <div class="use-case-top">
+              <span class="use-case-cat">F&amp;O &amp; Options</span>
+              <button class="copy-btn" type="button" data-copy="Compute itemized brokerage, STT, NSE transaction fee, SEBI fee, stamp duty, GST, and estimated SPAN+Exposure margin for 2 lots of NIFTY Futures.">Copy prompt</button>
+            </div>
+            <h3>Pre-Trade F&amp;O Cost &amp; Margin Budgeting</h3>
+            <div class="use-case-prompt">
+              "Compute itemized brokerage, STT, NSE transaction fee, SEBI fee, stamp duty, GST, and estimated SPAN+Exposure margin for 2 lots of NIFTY Futures."
+            </div>
+            <ul class="use-case-points">
+              <li>Uses configurable index lot sizes (NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY).</li>
+              <li>Separates premium-only long options margin from futures/short option SPAN.</li>
+              <li>Prevents surprises from breakeven erosion caused by flat brokerage &amp; taxes.</li>
+            </ul>
+          </article>
+
+          <article class="use-case-card" data-category="execution">
+            <div class="use-case-top">
+              <span class="use-case-cat">Execution &amp; Risk</span>
+              <button class="copy-btn" type="button" data-copy="Simulate buying 10 shares of RELIANCE.NS (CNC) during IST market hours in PaperIndiaBroker and show charges plus audit log entry.">Copy prompt</button>
+            </div>
+            <h3>Paper-First Trade Simulation &amp; Audit Log</h3>
+            <div class="use-case-prompt">
+              "Simulate buying 10 shares of RELIANCE.NS (CNC) during IST market hours in PaperIndiaBroker and show charges plus audit log entry."
+            </div>
+            <ul class="use-case-points">
+              <li>Deducts realistic charges on every fill and tracks net realized P&amp;L.</li>
+              <li>Blocks orders outside IST hours, over cap, or when kill switch is engaged.</li>
+              <li>Logs every accepted and rejected trade with timestamped reasoning.</li>
+            </ul>
+          </article>
+
+          <article class="use-case-card" data-category="equities">
+            <div class="use-case-top">
+              <span class="use-case-cat">Cash Equities</span>
+              <button class="copy-btn" type="button" data-copy="Compare 90-day relative strength across IT (TCS.NS), Banking (HDFCBANK.NS), Pharma (SUNPHARMA.NS), and Auto (M&M.NS).">Copy prompt</button>
+            </div>
+            <h3>NSE Sector Rotation &amp; Factor Research</h3>
+            <div class="use-case-prompt">
+              "Compare 90-day relative strength across IT (TCS.NS), Banking (HDFCBANK.NS), Pharma (SUNPHARMA.NS), and Auto (M&amp;M.NS)."
+            </div>
+            <ul class="use-case-points">
+              <li>Ranks Indian sector leaders across momentum, volatility, and drawdown.</li>
+              <li>Normalizes bare tickers like <code>M&amp;M</code> and <code>BAJAJ-AUTO</code> automatically.</li>
+              <li>Builds on the full Alpha Zoo &amp; Research Lab engine.</li>
+            </ul>
+          </article>
+
+          <article class="use-case-card" data-category="execution">
+            <div class="use-case-top">
+              <span class="use-case-cat">Execution &amp; Risk</span>
+              <button class="copy-btn" type="button" data-copy="Prepare a gated LIMIT order payload for Zerodha Kite Connect on NSE:RELIANCE with max order cap ₹1,00,000.">Copy prompt</button>
+            </div>
+            <h3>Gated Multi-Broker Order Dispatch</h3>
+            <div class="use-case-prompt">
+              "Prepare a gated LIMIT order payload for Zerodha Kite Connect on NSE:RELIANCE with max order cap ₹1,00,000."
+            </div>
+            <ul class="use-case-points">
+              <li>Supports Zerodha Kite, Dhan HQ, Fyers API v3, and Angel One SmartAPI.</li>
+              <li>Refuses live dispatch unless <code>allow_live_orders=True</code> is set explicitly.</li>
+              <li>Keeps all broker keys strictly in local environment variables.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Workbench -->
+    <section id="workbench" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Interactive Preview</div>
+          <h2>Test Triangle's F&amp;O math &amp; symbol resolver right here</h2>
+          <p>
+            Runs the exact formulas implemented in Triangle's backend engine directly in your browser.
+          </p>
+        </div>
+
+        <div class="workbench-grid">
+          <!-- F&O Calculator -->
+          <div class="panel">
+            <h3>NFO F&amp;O Charges &amp; Margin Calculator</h3>
+            <p class="panel-sub">Itemized Indian statutory charges &amp; approximate SPAN + Exposure margin in INR.</p>
+
+            <div class="form-grid">
+              <label class="field">
+                Underlying
+                <select id="calc-underlying">
+                  <option value="NIFTY">NIFTY (lot 75)</option>
+                  <option value="BANKNIFTY">BANKNIFTY (lot 30)</option>
+                  <option value="FINNIFTY">FINNIFTY (lot 65)</option>
+                  <option value="MIDCPNIFTY">MIDCPNIFTY (lot 120)</option>
+                  <option value="NIFTYNXT50">NIFTYNXT50 (lot 25)</option>
+                </select>
+              </label>
+              <label class="field">
+                Segment
+                <select id="calc-instrument">
+                  <option value="OPT">Options (OPT)</option>
+                  <option value="FUT">Futures (FUT)</option>
+                </select>
+              </label>
+              <label class="field">
+                Side
+                <select id="calc-side">
+                  <option value="SELL">SELL</option>
+                  <option value="BUY">BUY</option>
+                </select>
+              </label>
+              <label class="field">
+                <span id="calc-qty-label">Lots (75 qty)</span>
+                <input id="calc-lots" type="number" min="1" value="1" />
+              </label>
+              <label class="field">
+                Order Price (₹)
+                <input id="calc-price" type="number" min="0" step="0.5" value="120" />
+              </label>
+              <label class="field">
+                Spot Price (₹)
+                <input id="calc-spot" type="number" min="0" step="50" value="25000" />
+              </label>
+            </div>
+
+            <div class="results-grid">
+              <div class="result-cell"><div class="result-label">Brokerage</div><div id="res-brokerage" class="result-val">₹20.00</div></div>
+              <div class="result-cell"><div class="result-label">STT</div><div id="res-stt" class="result-val">₹9.00</div></div>
+              <div class="result-cell"><div class="result-label">NSE Txn</div><div id="res-txn" class="result-val">₹3.15</div></div>
+              <div class="result-cell"><div class="result-label">Stamp Duty</div><div id="res-stamp" class="result-val">₹0.00</div></div>
+              <div class="result-cell"><div class="result-label">SEBI Fee</div><div id="res-sebi" class="result-val">₹0.0090</div></div>
+              <div class="result-cell"><div class="result-label">GST (18%)</div><div id="res-gst" class="result-val">₹4.17</div></div>
+              <div class="result-cell highlight"><div class="result-label">Total Charges</div><div id="res-total" class="result-val">₹36.33</div></div>
+              <div class="result-cell highlight"><div class="result-label">Est. Margin</div><div id="res-margin" class="result-val">₹2,81,250</div></div>
+            </div>
+          </div>
+
+          <!-- Symbol Resolver -->
+          <div class="panel">
+            <h3>NSE / BSE Symbol Resolver</h3>
+            <p class="panel-sub">Convert bare Indian tickers or index aliases into canonical symbols.</p>
+
+            <div class="resolver-row">
+              <input id="sym-input" type="text" value="RELIANCE" placeholder="RELIANCE, TCS, BANKNIFTY..." />
+              <select id="sym-exchange">
+                <option value="NSE">NSE (.NS)</option>
+                <option value="BSE">BSE (.BO)</option>
+              </select>
+            </div>
+
+            <div class="resolver-output">
+              <span>Resolved Symbol</span>
+              <strong id="sym-output">RELIANCE.NS</strong>
+            </div>
+
+            <div class="chip-list" id="sym-chips"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brokers -->
+    <section id="brokers" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Integrations</div>
+          <h2>Built for India's leading broker APIs</h2>
+          <p>
+            Start in simulated paper mode with zero keys. Plug in local credentials when you're
+            ready for live order routing.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Broker</th>
+                <th>Segments</th>
+                <th>Status</th>
+                <th>Local Environment Variables</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Triangle Paper Broker</strong></td>
+                <td class="mono">NSE, BSE, NFO</td>
+                <td><span class="badge badge-green">Default Active</span></td>
+                <td class="mono">Built-in (no API keys required)</td>
+              </tr>
+              <tr>
+                <td><strong>Zerodha Kite Connect</strong></td>
+                <td class="mono">NSE, BSE, NFO</td>
+                <td><span class="badge badge-amber">Adapter Ready</span></td>
+                <td class="mono">KITE_API_KEY, KITE_API_SECRET, KITE_ACCESS_TOKEN</td>
+              </tr>
+              <tr>
+                <td><strong>Dhan HQ</strong></td>
+                <td class="mono">NSE, BSE, NFO</td>
+                <td><span class="badge badge-amber">Adapter Ready</span></td>
+                <td class="mono">DHAN_CLIENT_ID, DHAN_ACCESS_TOKEN</td>
+              </tr>
+              <tr>
+                <td><strong>Fyers API v3</strong></td>
+                <td class="mono">NSE, BSE, NFO</td>
+                <td><span class="badge badge-amber">Adapter Ready</span></td>
+                <td class="mono">FYERS_APP_ID, FYERS_SECRET_KEY, FYERS_ACCESS_TOKEN</td>
+              </tr>
+              <tr>
+                <td><strong>Angel One SmartAPI</strong></td>
+                <td class="mono">NSE, BSE, NFO</td>
+                <td><span class="badge badge-amber">Adapter Ready</span></td>
+                <td class="mono">ANGEL_API_KEY, ANGEL_JWT_TOKEN, ANGEL_CLIENT_ID</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety Rails -->
+    <section id="safety" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Risk Architecture</div>
+          <h2>Five hard safety gates before any live order leaves your machine</h2>
+          <p>Every order request passes through deterministic checks enforced in Python.</p>
+        </div>
+
+        <div class="safety-grid">
+          <div class="safety-step">
+            <div class="safety-num">GATE 01</div>
+            <h3>Explicit Live Opt-In</h3>
+            <p><code>allow_live_orders</code> defaults to <code>False</code>. Paper trading is always the safe default.</p>
+          </div>
+          <div class="safety-step">
+            <div class="safety-num">GATE 02</div>
+            <h3>Global Kill Switch</h3>
+            <p>Immediately halts all paper and live order placement with an audit log record.</p>
+          </div>
+          <div class="safety-step">
+            <div class="safety-num">GATE 03</div>
+            <h3>INR Order Value Cap</h3>
+            <p>Rejects any order whose gross notional exceeds <code>max_order_value_inr</code>.</p>
+          </div>
+          <div class="safety-step">
+            <div class="safety-num">GATE 04</div>
+            <h3>IST Session Guard</h3>
+            <p>Blocks orders on weekends, NSE/BSE holidays, and outside 09:15–15:30 IST.</p>
+          </div>
+          <div class="safety-step">
+            <div class="safety-num">GATE 05</div>
+            <h3>Local-Only Secrets</h3>
+            <p>Validates credentials strictly from local environment variables — never stored in code.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Built in India for Indian Traders</h2>
+          <p>
+            Powered by the open-source MIT ecosystem (<code>HKUDS/Vibe-Trading</code>),
+            re-engineered exclusively for NSE, BSE, and NFO workflows.
+          </p>
+          <div class="hero-cta">
+            <a href="https://github.com/Betman170389" class="btn btn-primary" target="_blank" rel="noopener">
+              Follow on GitHub
+            </a>
+            <a href="#top" class="btn btn-secondary">Back to Top</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-disclaimer">
+        <strong>Disclaimer:</strong> Triangle is software built for quantitative research,
+        backtesting, education, and workflow automation. It is <strong>not</strong> SEBI-registered
+        investment advice. Past backtest performance does not guarantee future results. Always verify
+        current NSE/BSE lot sizes, holidays, and statutory charges against your broker's latest schedule.
+      </p>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#use-cases">Use Cases</a>
+        <a href="https://github.com/Betman170389" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="tri-grad" x1="0" y1="32" x2="32" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="tri-accent" x1="16" y1="6" x2="16" y2="25" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F97316"/>
+      <stop offset="1" stop-color="#FBBF24"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="7.5" fill="url(#tri-grad)"/>
+  <path d="M16 6.5L25.5 24H6.5L16 6.5Z" stroke="url(#tri-accent)" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+  <path d="M16 12.5L20.5 21H11.5L16 12.5Z" fill="#FFFFFF" fill-opacity="0.92"/>
+</svg>
