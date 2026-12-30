@@ -48,10 +48,10 @@
 
       <nav id="main-nav" class="nav-links" aria-label="Primary navigation">
         <a href="#features">Features</a>
-        <a href="#use-cases">Use Cases</a>
         <a href="#workbench">Calculator</a>
         <a href="#brokers">Brokers</a>
-        <a href="#safety">Safety</a>
+        <a href="#open-source">Open Source</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
       <div class="nav-actions">
@@ -502,6 +502,99 @@
       </div>
     </section>
 
+    <!-- Open-Source Positioning (No Paid Plans) -->
+    <section id="open-source" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Open-Source &amp; Local-First</div>
+          <h2>Own your research stack — zero SaaS lock-in</h2>
+          <p>
+            Triangle is built on the MIT-licensed ecosystem with no subscriptions or hidden tiers.
+            Bring your own LLM keys, keep data on your machine, and stay in safe paper mode by default.
+          </p>
+        </div>
+
+        <div class="oss-grid">
+          <article class="oss-card">
+            <div class="oss-tag">DEFAULT · MIT</div>
+            <h3>Paper Research</h3>
+            <div class="oss-value">Free &amp; Simulated</div>
+            <p>Full NSE/BSE/NFO research terminal, statutory cost modeling, and SQLite WAL paper trading.</p>
+            <ul class="oss-list">
+              <li>Simulated ₹10,00,000 ledger</li>
+              <li>₹5,00,000 backend safety cap</li>
+              <li>CSV / JSON option-chain upload</li>
+              <li>Immutable order audit log</li>
+            </ul>
+          </article>
+
+          <article class="oss-card featured">
+            <div class="oss-tag">RECOMMENDED · BYOK</div>
+            <h3>Local AI Agents</h3>
+            <div class="oss-value">Your Keys · Local</div>
+            <p>Connect your own OpenAI, Anthropic, or Gemini API keys directly from your local environment.</p>
+            <ul class="oss-list">
+              <li>Keys stay strictly on your machine</li>
+              <li>26 India-compatible AI roles</li>
+              <li>27 Desk research templates</li>
+              <li>68 compatible skills &amp; tools</li>
+            </ul>
+          </article>
+
+          <article class="oss-card">
+            <div class="oss-tag">OPTIONAL · SELF-HOSTED</div>
+            <h3>Broker Adapters</h3>
+            <div class="oss-value">Read-First &amp; Gated</div>
+            <p>Code-level adapters ready for Zerodha, Dhan, Fyers, and Angel One — opt-in only.</p>
+            <ul class="oss-list">
+              <li>Explicit live opt-in (False by default)</li>
+              <li>Dhan HQ v2 option-chain parser</li>
+              <li>IST session &amp; holiday guards</li>
+              <li>Requires user sandbox verification</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" class="section">
+      <div class="container faq-container">
+        <div class="section-header">
+          <div class="section-eyebrow">FAQ</div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Honest answers about how Triangle works today.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Does Triangle place real orders on NSE/BSE/NFO by default?</summary>
+            <p>No. Paper trading (<code>PAPER · SIMULATED</code>) is always the default, enforced in Python with a ₹5,00,000 max order value cap and SQLite WAL persistence. Live broker adapters require explicit user credentials and opt-in.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does the Option Chain show fake live prices without a broker?</summary>
+            <p>Never. When Dhan HQ v2 credentials are absent, Triangle explicitly displays <strong>Broker Not Configured</strong>. You can upload verified CSV or JSON chain snapshots to compute PCR, Max Pain, ATM Straddle, and OI bars — always labeled <strong>Uploaded Snapshot · Not Live</strong>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Where do my API keys and trading notes live?</summary>
+            <p>Locally on your machine inside your environment configuration and local SQLite databases. Triangle is local-first and BYOK with no mandatory cloud backend.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is Triangle a paid SaaS subscription?</summary>
+            <p>No. There are no paid subscription tiers or SaaS plans. Triangle is an open-source, self-hosted project currently in <strong>Private Alpha</strong>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is Windows 11 supported out of the box?</summary>
+            <p>A PowerShell startup script (<code>scripts/start_triangle.ps1</code>) is included alongside the Linux/macOS launcher (<code>scripts/start_triangle.sh</code>). Native Windows 11 execution has not yet been verified on a Windows host.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is Triangle SEBI-registered investment advice?</summary>
+            <p>No. Triangle is software for quantitative research, backtesting, simulation, and education. Always verify lot sizes, holidays, and brokerage schedules with your broker before placing real trades.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- CTA -->
     <section class="section">
       <div class="container">
@@ -532,10 +625,12 @@
       </p>
       <div class="footer-links">
         <a href="#features">Features</a>
-        <a href="#use-cases">Use Cases</a>
+        <a href="#open-source">Open Source</a>
+        <a href="#faq">FAQ</a>
         <a href="https://github.com/Betman170389" target="_blank" rel="noopener">Private Alpha (GitHub)</a>
       </div>
     </div>
+    <div class="footer-watermark" aria-hidden="true">TRIANGLE</div>
   </footer>
 
   <script src="app.js"></script>
